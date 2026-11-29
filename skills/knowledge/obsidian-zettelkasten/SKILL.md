@@ -11,7 +11,7 @@ Keep skill instructions in English. Follow the vault/user's note language; propo
 
 ## Use existing Obsidian skills
 
-Delegate mechanics to the same capability set as `obsidian-source-notes`, from [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills). Load only applicable skills before using their capabilities.
+Delegate mechanics to [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills). Load only applicable skills before using their capabilities.
 
 | Skill | Use here |
 | --- | --- |
@@ -52,4 +52,4 @@ Read [note conventions](references/notes.md) before note creation, revision or v
 
 ## Boundaries
 
-Use `obsidian-source-notes` for source-structured reading records; use this skill for the personal idea network. Do not import its chapter layout or automatically mirror notes between vaults. Repository entity/API documentation belongs to repository documentation skills. Graph/plugin configuration changes are separate proposed work, not automatic setup.
+Use this skill for the personal idea network. Do not automatically mirror notes between vaults. Repository entity/API documentation belongs to repository documentation skills. Graph/plugin configuration changes are separate proposed work, not automatic setup.
