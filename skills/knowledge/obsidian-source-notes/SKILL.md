@@ -39,7 +39,7 @@ If a required skill or executable is missing, say which capability is unavailabl
 
 1. Read the supplied material or extract it through the matching tool. Keep a source locator: URL, page, chapter, section, timestamp, or documentation version when available. Distinguish source claims, exact quotations, paraphrase, and your own synthesis.
 2. Classify each stable idea using the routing table. One note holds one stable idea; a source or chapter note may organize the ideas of that source segment. Do not split every paragraph or create standalone summaries by default.
-3. Search narrowly before reading full notes: current source folder, shared concepts, relevant playbooks, and maps for broader themes. Use filenames, aliases, frontmatter, links and opening summaries to rank matches. Usually inspect the best 3–7; expand only when identity or scope still collides.
+3. Search narrowly before reading full notes: current source folder, shared concepts, relevant playbooks, and maps for broader themes. If qmd is installed, follow [its preflight](#optional-local-search-with-qmd) first; otherwise use filenames, aliases, frontmatter, links and opening summaries to rank matches. Usually inspect the best 3–7; expand only when identity or scope still collides.
 4. Extend an existing note when it already represents the idea. Preserve its block IDs, meaningful content, metadata, links and user edits. Check backlinks before a necessary rename or move.
 5. Open the matching template and adapt it to the material. Keep relevant sections only; remove instructional placeholders, example links and empty scaffolding. For programming material, include practical rules, explained code, tradeoffs or diagnostic checks where supported. For other material, use appropriate evidence and examples.
 6. Write the note in the existing layout or use the defaults below. Add links that improve navigation, provenance or synthesis. Link real targets and existing block IDs; do not leave fictional example targets in output.
@@ -50,6 +50,31 @@ If a required skill or executable is missing, say which capability is unavailabl
 For JSON/CSV batches, inspect representative records and map fields to the existing note schema before rendering. Choose a stable source ID, URL or established slug as record identity; do not use row order as identity on reruns. Compare intended destinations with existing notes and within the batch. Update only the imported fields or sections intended by the task, preserving user additions and `created`; do not blindly overwrite a whole existing note with rendered output. Preview and validate a representative render before the batch. If no reliable identity exists, report ambiguous matches rather than merging unrelated records.
 
 Without a running desktop, a necessary rename or move must also update affected vault links and be verified; defer the rename if link preservation cannot be established. Ordinary content updates can keep the original paths.
+
+## Optional local search with qmd
+
+`qmd` is a local Markdown search CLI. It is optional: without it the workflow is unchanged and uses the manual search in step 3.
+
+### Preflight (once per task, before step 3)
+
+1. `command -v qmd`. Not installed: skip this whole section silently; do not install it or mention it.
+2. Installed: run `qmd collection list` and look for a collection whose path is the selected vault root.
+3. Collection exists: run `qmd update` (fast, re-reads changed files) and use qmd as described below. If the user previously declined vector search, stay on `qmd search`.
+4. No collection: **ask the user once** (`AskUserQuestion`) whether to index the vault for local search, and name what each option does:
+   - **Index text only** (recommended default): `qmd collection add <vault-root> --name <vault-name>`. Fast, no downloads; enables `qmd search` (BM25 keywords).
+   - **Index text + semantic search**: the above, then `qmd embed`. Downloads local models on first run and can take a while; enables `qmd query` and `qmd vsearch` (meaning-based, works across Ukrainian/English).
+   - **Skip**: continue with manual search and do not ask again in this task.
+
+   Run nothing before the answer. Do not set up qmd for a vault the user did not select.
+
+### Searching and keeping the index fresh
+
+- `qmd search "<keywords>" -c <collection>`: exact terms, identifiers, titles. Works after any indexing.
+- `qmd query "<question or idea>" -c <collection>`: paraphrases and cross-language matches. Use it only if `qmd status` shows embedded vectors; otherwise use `qmd search`.
+- `qmd get <file>` reads a hit. Add `--full-path` to see the on-disk path.
+- Hits are candidates only. Read the note and its links before deciding; extend an existing note instead of duplicating it. Confirm the path exists on the filesystem before linking.
+- After creating or editing notes, run `qmd update` (plus `qmd embed` if vectors were enabled) so they are findable next time.
+- If any qmd command fails or returns nothing useful, say so briefly and continue with the manual search; never block the task on qmd.
 
 ## Routing and default layout
 
