@@ -7,6 +7,7 @@ This repository contains local skills for knowledge management, repository analy
 | Category | Skill | Purpose |
 | --- | --- | --- |
 | Knowledge | [obsidian-zettelkasten](skills/knowledge/obsidian-zettelkasten/SKILL.md) | Develops a personal idea network through guided learning and calibrated direct authoring |
+| Knowledge | [obsidian-source-notes](skills/knowledge/obsidian-source-notes/SKILL.md) | Turns sources into linked Ukrainian notes, arguments, code, maps and playbooks |
 | Engineering | [repo-architecture-analyzer](skills/engineering/repo-architecture-analyzer/SKILL.md) | Analyzes repository architecture and builds a structured entity model |
 | Engineering | [repo-to-obsidian](skills/engineering/repo-to-obsidian/SKILL.md) | Generates a linked Obsidian vault from a code repository |
 | Engineering | [documentation-writer](skills/engineering/documentation-writer/SKILL.md) | Writes software documentation using Diátaxis |
@@ -18,7 +19,7 @@ Skills are grouped by purpose under `skills/<category>/<skill-name>/`. See [the 
 
 ## External Dependencies
 
-`obsidian-zettelkasten` delegates format and tool mechanics to the official [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills) package rather than duplicating them. Load only the skills relevant to the current task.
+`obsidian-source-notes` and `obsidian-zettelkasten` delegate format and tool mechanics to the official [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills) package rather than duplicating them. Load only the skills relevant to the current task.
 
 | Skill | Role in source notes |
 | --- | --- |
