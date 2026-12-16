@@ -11,6 +11,8 @@ skills/
 │   ├── repo-architecture-analyzer/
 │   ├── repo-to-obsidian/
 │   └── documentation-writer/
+├── design/
+│   └── plan-design-review/
 ├── career/
 │   ├── cv-creator-reviewer/
 │   └── google-interview-coach/
@@ -20,6 +22,7 @@ skills/
 
 - `knowledge`: reading, source notes and knowledge workflows.
 - `engineering`: repository analysis, architecture and software documentation.
+- `design`: UI/UX design review and design decisions.
 - `career`: CVs, interviews and professional preparation.
 - `investigations`: issue investigation and evidence gathering.
 

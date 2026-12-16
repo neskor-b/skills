@@ -1,6 +1,6 @@
 # Local Agent Skills
 
-This repository contains local skills for knowledge management, repository analysis and documentation, and Google Workspace interview coaching.
+This repository contains local skills for knowledge management, repository analysis and documentation, design plan review, and Google Workspace interview coaching.
 
 ## Local Skills
 
@@ -11,6 +11,7 @@ This repository contains local skills for knowledge management, repository analy
 | Engineering | [repo-architecture-analyzer](skills/engineering/repo-architecture-analyzer/SKILL.md) | Analyzes repository architecture and builds a structured entity model |
 | Engineering | [repo-to-obsidian](skills/engineering/repo-to-obsidian/SKILL.md) | Generates a linked Obsidian vault from a code repository |
 | Engineering | [documentation-writer](skills/engineering/documentation-writer/SKILL.md) | Writes software documentation using Diátaxis |
+| Design | [plan-design-review](skills/design/plan-design-review/SKILL.md) | Reviews a plan's UI/UX decisions in seven passes and writes approved fixes back into the plan |
 | Career | [cv-creator-reviewer](skills/career/cv-creator-reviewer/SKILL.md) | Creates, reviews and tailors technical CVs |
 | Career | [google-interview-coach](skills/career/google-interview-coach/SKILL.md) | Runs adaptive interviews with Google Sheets and Docs |
 | Investigations | [slack-issue-investigator](skills/investigations/slack-issue-investigator/SKILL.md) | Investigates issues using Slack context |

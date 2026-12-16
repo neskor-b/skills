@@ -1,0 +1,4 @@
+interface:
+  display_name: "Plan Design Review"
+  short_description: "Find and close design gaps in a plan before UI is built"
+  default_prompt: "Use $plan-design-review to review the design decisions in this plan and add the missing ones before implementation."
